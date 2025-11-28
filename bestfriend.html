@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: pink;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        .container{
+            margin-top: 30px;
+           margin-left: 15px;
+           margin-right: 20px;
+            display: block;
+            justify-content: center;
+            align-items: center;
+            background-color: whitesmoke;
+           border-radius: 15px;
+           border: 3px dashed rgb(73, 73, 111);
+            width: 90%;              
+             max-width: 500px; 
+           
+           
+        }
+        .container2{
+            margin-top: 5%;
+             width: 90%;              
+                max-width: 500px; 
+           margin-left: 15px;
+           margin-right: 20px;
+            display: block;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(255, 255, 255);
+           border-radius: 15px;
+           animation-name: slideUp;
+           animation-duration: 3s;
+
+           
+        }
+         @keyframes slideUp{
+          from{transform: translateY(100%)}
+        }
+        h1{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        h3{
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgb(230, 79, 129);
+        }
+        #button{
+             margin: 10px;
+             margin-left: 100px;
+             padding: 10px 2px;
+              border-radius: 5px;
+            background-color:  rgb(249, 10, 90);
+        }
+         #button:hover{
+             padding: 12px 3px;
+            background-color:  rgb(255, 71, 132);
+        }
+         
+
+        h2{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color:  rgb(250, 28, 102);
+        }
+
+       
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      #button, #button2 {
+         width: auto;        
+    padding: 8px 15px;    
+    font-size: 14px;     
+    margin: 10px auto;    
+    display: block; 
+      }
+    }
+     .bottom-img {
+    display: block;       
+    margin: 20px auto;    
+    max-width: 200px;     
+    border-radius: 15px;  
+  }
+        
+    </style>
+</head>
+<body>
+    
+   <div class="container">
+    <h1>hello my dear bestfriend 😍</h1>
+    <h3>i want to tell you something...!</h3>
+    <button id="button">click me</button>
+   </div>
+   <div class="container2" id="second-container">
+    <h2 id="h2"></h2>
+   </div>
+
+   
+   
+       <script>
+        const button = document.getElementById("button");
+let text1;
+
+button.onclick = function(){
+text1 = document.getElementById("h2").textContent="i miss youuuuuuuu😞 ";
+
+const newButton = document.createElement("button");
+    newButton.textContent = "click me again ❤️";
+    newButton.id = "button2"; 
+    newButton.style.margin = "25px 115px";
+    newButton.style.padding = "10px 25px";
+     newButton.style.backgroundColor = " rgb(250, 28, 102)";
+      newButton.style.borderRadius="5px";
+      
+    
+    newButton.onclick = function () {
+        document.getElementById("h2").textContent = "love youuuu 💖😘";
+         const img = document.createElement("img");
+      img.src = "https://thumbs.dreamstime.com/b/iloveyou-much-greeting-card-vector-cute-girl-50575121.jpg";   
+      img.alt = "Cute Image";
+      img.className = "bottom-img";
+
+      
+      if (!document.querySelector(".bottom-img")) {
+        document.getElementById("second-container").appendChild(img);
+      }
+    
+
+    };
+
+    
+    document.getElementById("second-container").appendChild(newButton);
+
+   
+    button.disabled = true;
+    }; 
+
+
+
+   
+  
+
+       </script>
+</body>
+</html>
